@@ -80,7 +80,7 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
 .prod:hover .prod__label{opacity:.9;transform:translate(-50%,0)}
 @keyframes float{from{transform:translateY(-5px) rotate(-1deg)}to{transform:translateY(5px) rotate(1deg)}}
 
-.hero__info{position:absolute;left:var(--pad);bottom:clamp(26px,4.5svh,48px);width:min(320px,40vw);z-index:3}
+.hero__info{position:absolute;left:var(--pad);bottom:calc(clamp(26px,4.5svh,48px) + 52px);width:min(320px,40vw);z-index:3}
 .hero__idx{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
 .hero__idx i{display:block;width:34px;height:1px;background:currentColor;opacity:.5}
 .hero__title{margin:0;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.01em}
@@ -96,7 +96,7 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
 .btn:hover::before{transform:none}
 .btn--line{background:transparent;color:var(--dark);box-shadow:inset 0 0 0 1px currentColor}
 
-.hero__ctrl{position:absolute;right:var(--pad);bottom:clamp(26px,4.5svh,48px);display:flex;align-items:center;gap:18px;z-index:3}
+.hero__ctrl{position:absolute;right:var(--pad);bottom:calc(clamp(26px,4.5svh,48px) + 52px);display:flex;align-items:center;gap:18px;z-index:3}
 .hero__ctrl .lbl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-right:10px}
 .arrow{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ink) 45%, transparent);display:grid;place-items:center;transition:background-color .4s, color .4s}
 .arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3}
@@ -104,7 +104,7 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
 .dots{display:flex;gap:8px}
 .dots button{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.3;transition:opacity .4s, transform .4s}
 .dots button[aria-selected="true"]{opacity:1;transform:scale(1.25)}
-.hero__hint{position:absolute;left:50%;bottom:clamp(22px,4svh,40px);transform:translateX(-50%);margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
+.hero__hint{position:absolute;left:50%;bottom:calc(clamp(22px,4svh,40px) + 52px);transform:translateX(-50%);margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
 .hero__hint span{width:1px;height:34px;background:linear-gradient(currentColor,transparent);animation:hint 2.2s var(--ease-out) infinite}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -258,13 +258,13 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
   .arch text{font-size:230px}
   .arch{--aw:112vw;top:calc(var(--py) - var(--ph) * .5 + 6px - var(--aw) * .168)}
   .hero{height:calc(100svh + 6 * 45svh)}
-  .hero__info{left:20px;right:20px;width:auto;bottom:max(24px, env(safe-area-inset-bottom))}
+  .hero__info{left:20px;right:20px;width:auto;bottom:calc(max(24px, env(safe-area-inset-bottom)) + 52px)}
   .hero__idx{margin-bottom:10px}
   .hero__title{font-size:21px}
   .hero__desc{font-size:12.5px;min-height:0;max-width:none}
   .hero__price{margin:10px 0 0;font-size:19px}
   .hero__info .btn{display:none}
-  .hero__ctrl{right:20px;bottom:max(24px, env(safe-area-inset-bottom));gap:10px}
+  .hero__ctrl{right:20px;bottom:calc(max(24px, env(safe-area-inset-bottom)) + 52px);gap:10px}
   .arrow{width:42px;height:42px}
   .dots{display:none}
   .hero__hint{display:none}

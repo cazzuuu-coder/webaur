@@ -200,7 +200,7 @@ h3{font-size:1.15rem;letter-spacing:.04em;font-family:var(--sans);font-weight:60
 @media (max-width:767px){
   .menu-toggle{display:inline-flex}
   .site-nav{display:none;position:fixed;inset:calc(var(--rail) + var(--header)) 0 0 0;background:var(--bg);padding:1.5rem var(--pad)}
-  .site-nav.is-open{display:block}
+  .site-nav.is-open{display:block;z-index:80}
   .site-nav ul{flex-direction:column;gap:.3rem}
   .site-nav a{font-family:var(--display);font-size:2.2rem;letter-spacing:-.03em;color:var(--ink)}
   body.nav-open{overflow:hidden}

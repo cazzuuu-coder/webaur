@@ -127,6 +127,7 @@ p{margin:0}
   .burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
   .burger[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
   .hero,.about,.contact{grid-template-columns:1fr}
+  .hero__img .tag{bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
   .hero{padding-top:28px}
   .sec__head{grid-template-columns:1fr}
   .facts,.steps,.visit,.visit-wrap{grid-template-columns:1fr}

@@ -1,0 +1,30 @@
+/* Fixed return pill on concept demos. Kept off the demo stylesheets so each
+   fictional site keeps its own header, and so the control stays visible. */
+.webaur-back{
+  position:fixed;
+  z-index:40;
+  left:max(12px, env(safe-area-inset-left));
+  bottom:max(12px, env(safe-area-inset-bottom));
+  display:inline-flex;
+  align-items:center;
+  gap:.35em;
+  min-height:36px;
+  padding:0 12px 0 14px;
+  border-radius:999px;
+  background:rgba(14,15,12,.92);
+  color:#F3EFE6;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1;
+  text-decoration:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.webaur-back:hover{color:#fff;background:#0E0F0C}
+.webaur-back:focus-visible{outline:2px solid #C8F542;outline-offset:3px}
+.has-webaur-back::after{
+  content:"";
+  display:block;
+  height:calc(3.25rem + env(safe-area-inset-bottom, 0px));
+}
