@@ -6,12 +6,12 @@
   const CAPTURE = !!window.__capture; // deterministic recording mode
 
   const P = [
-    { id:'vierge',   name:'Vierge',    fr:'Huile d’Olive Vierge Extra', notes:'Green almond, artichoke, peppery finish', desc:'Our house oil. Green almond, artichoke and a gentle peppery finish — for every day.', price:'€28', size:'500 ml', h:1,   bg:'#34401f', ink:'#efe6d2', arch:'#47562e', tag:'Olive oil', w:218, hpx:900, sw:116 },
-    { id:'citron',   name:'Citron',    fr:'Huile d’Olive au Citron',    notes:'Whole lemons, cold-pressed with the olives', desc:'Pressed together with whole lemons. Bright and floral — made for fish and summer salads.', price:'€22', size:'250 ml', h:.86, bg:'#d6a11e', ink:'#2b2108', arch:'#e1b33e', tag:'Infused oil', w:308, hpx:900, sw:164 },
-    { id:'tapenade', name:'Tapenade',  fr:'Tapenade Noire',             notes:'Black olives, capers, pounded by hand', desc:'Black olives and capers, pounded by hand in small batches. Spread thickly on warm bread.', price:'€12', size:'100 g',  h:.66, bg:'#ad5238', ink:'#f7ebdd', arch:'#ba6046', tag:'Preserve', w:516, hpx:695, sw:356 },
-    { id:'confits',  name:'Confits',   fr:'Citrons Confits',            notes:'Lemons cured slowly in salt and bay', desc:'Whole lemons cured slowly in salt and bay leaf. Soft, sharp and deeply aromatic.', price:'€16', size:'250 g', h:.86, bg:'#78855a', ink:'#f5f0e1', arch:'#849166', tag:'Preserve', w:528, hpx:900, sw:282 },
-    { id:'grandcru', name:'Grand Cru', fr:'Huile d’Olive Grand Cru',     notes:'Single terrace, oldest trees', desc:'A single-terrace oil from our oldest trees, pressed once a year and tinned to keep out the light.', price:'€36', size:'500 ml', h:.92, bg:'#e7dbc4', ink:'#2b2a1c', arch:'#ddcfb3', tag:'Olive oil', w:468, hpx:900, sw:250 },
-    { id:'lavande',  name:'Lavande',   fr:'Miel de Lavande',            notes:'Pale, creamy, from the plateau', desc:'Pale, creamy honey from hives set among the lavender of the Haute-Provence plateau.', price:'€18', size:'250 g', h:.74, bg:'#877c9f', ink:'#f7f1ea', arch:'#9389aa', tag:'Honey', w:642, hpx:802, sw:384 },
+    { id:'vierge',   name:'Vierge',    fr:'Huile d’Olive Vierge Extra', notes:'Green almond, artichoke, peppery finish', desc:'Our house oil. Green almond, artichoke and a gentle peppery finish — for every day.', use:'Pour it on warm bread, bitter leaves and anything you cook most days.', price:'€28', size:'500 ml', h:1,   bg:'#34401f', ink:'#efe6d2', arch:'#47562e', tag:'Olive oil', w:218, hpx:900, sw:116 },
+    { id:'citron',   name:'Citron',    fr:'Huile d’Olive au Citron',    notes:'Whole lemons, cold-pressed with the olives', desc:'Pressed together with whole lemons. Bright and floral — made for fish and summer salads.', use:'For grilled fish, courgettes and a bowl of tomatoes.', price:'€22', size:'250 ml', h:.86, bg:'#d6a11e', ink:'#2b2108', arch:'#e1b33e', tag:'Infused oil', w:308, hpx:900, sw:164 },
+    { id:'tapenade', name:'Tapenade',  fr:'Tapenade Noire',             notes:'Black olives, capers, pounded by hand', desc:'Black olives and capers, pounded by hand in small batches. Spread thickly on warm bread.', use:'On toast, beside a roast, or stirred through warm beans.', price:'€12', size:'100 g',  h:.66, bg:'#ad5238', ink:'#f7ebdd', arch:'#ba6046', tag:'Preserve', w:516, hpx:695, sw:356 },
+    { id:'confits',  name:'Confits',   fr:'Citrons Confits',            notes:'Lemons cured slowly in salt and bay', desc:'Whole lemons cured slowly in salt and bay leaf. Soft, sharp and deeply aromatic.', use:'Chop the rind into tagines, roast chicken and grain salads.', price:'€16', size:'250 g', h:.86, bg:'#78855a', ink:'#f5f0e1', arch:'#849166', tag:'Preserve', w:528, hpx:900, sw:282 },
+    { id:'grandcru', name:'Grand Cru', fr:'Huile d’Olive Grand Cru',     notes:'Single terrace, oldest trees', desc:'A single-terrace oil from our oldest trees, pressed once a year and tinned to keep out the light.', use:'A finishing oil. Keep it out of the pan and pour it at the table.', price:'€36', size:'500 ml', h:.92, bg:'#e7dbc4', ink:'#2b2a1c', arch:'#ddcfb3', tag:'Olive oil', w:468, hpx:900, sw:250 },
+    { id:'lavande',  name:'Lavande',   fr:'Miel de Lavande',            notes:'Pale, creamy, from the plateau', desc:'Pale, creamy honey from hives set among the lavender of the Haute-Provence plateau.', use:'On fresh cheese, yogurt, or a warm slice of bread.', price:'€18', size:'250 g', h:.74, bg:'#877c9f', ink:'#f7f1ea', arch:'#9389aa', tag:'Honey', w:642, hpx:802, sw:384 },
   ];
   const N = P.length, SLOTS = 18;
 
@@ -80,6 +80,8 @@
     // words that are not on: entering side depends on direction; set non-active ones to the side they should exit/enter from
     words.forEach((w, i) => { if (i !== idx) { w.classList.toggle('is-prev', dir > 0); } });
     $$('button', dots).forEach((b, i) => b.setAttribute('aria-selected', i === idx));
+    const view = $('.hero__view');
+    if (view) { view.href = '#product-' + p.id; view.setAttribute('aria-label', 'View ' + p.fr); }
     const txt = () => { elIdx.textContent = String(idx + 1).padStart(2, '0'); elFr.textContent = p.fr; elDesc.textContent = p.desc; elPrice.textContent = p.price + ' · ' + p.size; };
     if (old < 0 || instant || reduce) { txt(); return; }
     swapEls.forEach(e => e.classList.add('out'));
@@ -90,10 +92,24 @@
   const segs = () => { const r = hero.offsetTop, h = hero.offsetHeight - innerHeight; return { top: r, len: h }; };
   function idxFromScroll() { const { top, len } = segs(); const p = (scrollY - top) / len; return Math.max(0, Math.min(N - 1, Math.floor(p * N))); }
   function scrollForIdx(i) { const { top, len } = segs(); return top + (i + 0.5) * len / N; }
+  let viewLock = false;
   function onScrollHero() {
-    if (reduce) return;
+    if (reduce || viewLock) return;
+    const { top, len } = segs();
+    if (scrollY < top - 2 || scrollY > top + len + 2) return;
     const i = idxFromScroll();
     if (i !== idx) apply(i, i + lap * N);
+  }
+  function showProduct(i) {
+    const dest = document.getElementById('product-' + P[i].id);
+    if (!dest) return;
+    viewLock = true;
+    const hash = '#product-' + P[i].id;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    dest.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    const release = () => { viewLock = false; };
+    addEventListener('scrollend', release, { once: true });
+    setTimeout(release, reduce ? 40 : 1600);
   }
   function goTo(i, dir) {
     if (reduce || hero.offsetHeight <= innerHeight + 5) { // no scroll range → free stepping
@@ -107,6 +123,8 @@
   }
   window.__go = (d) => goTo(null, d);
   $$('.arrow').forEach(b => b.addEventListener('click', () => goTo(null, +b.dataset.dir)));
+  const viewLink = $('.hero__view');
+  if (viewLink) viewLink.addEventListener('click', e => { e.preventDefault(); showProduct(idx); });
   addEventListener('keydown', e => {
     const r = hero.getBoundingClientRect(); if (r.bottom < innerHeight * .5) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); goTo(null, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(null, -1); }
@@ -119,7 +137,7 @@
   // click side product
   wheel.addEventListener('click', e => { const pr = e.target.closest('.prod'); if (!pr) return;
     const s = +pr.dataset.slot; let rel = ((s - step) % SLOTS + SLOTS) % SLOTS; if (rel > SLOTS / 2) rel -= SLOTS;
-    if (rel === 0) document.getElementById('range').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); else goTo(null, Math.sign(rel)); });
+    if (rel === 0) showProduct(idx); else goTo(null, Math.sign(rel)); });
 
   apply(0, 0, true);
 
@@ -157,8 +175,22 @@
 
   /* ---------- range cards ---------- */
   $('.cards').innerHTML = P.map((p, i) => `<li class="card reveal" style="--d:${i % 3};--c:${p.bg};--ci:${p.ink};--h:${p.h}">
-    <div class="card__media"><span class="card__tag">${p.tag}</span><img src="img/${p.id}.webp" alt="${p.fr} by Maison Olivier" loading="lazy" decoding="async"></div>
-    <div class="card__body"><h3>${p.fr.replace('Huile d’Olive ', 'Huile ')}</h3><span class="card__price">${p.price}</span><p class="card__notes">${p.notes} · ${p.size}</p><span class="card__ex">Example price</span></div></li>`).join('');
+    <a class="card__hit" href="#product-${p.id}"><div class="card__media"><span class="card__tag">${p.tag}</span><img src="img/${p.id}.webp" alt="${p.fr} by Maison Olivier" loading="lazy" decoding="async"></div>
+    <div class="card__body"><h3>${p.fr.replace('Huile d’Olive ', 'Huile ')}</h3><span class="card__price">${p.price}</span><p class="card__notes">${p.notes} · ${p.size}</p><span class="card__ex">Example price</span></div></a></li>`).join('');
+
+  $('.details').innerHTML = P.map((p, i) => `<article class="detail" id="product-${p.id}" style="--c:${p.bg};--ci:${p.ink}">
+    <div class="detail__media"><span class="detail__tag">${p.tag}</span><img src="img/${p.id}.webp" alt="${p.fr} by Maison Olivier" width="${p.w}" height="${p.hpx}" loading="lazy" decoding="async"></div>
+    <div class="detail__copy">
+      <p class="detail__kicker">${String(i + 1).padStart(2, '0')} — ${p.name}</p>
+      <h2>${p.fr}</h2>
+      <p class="detail__name">${p.size}</p>
+      <p class="detail__lead">${p.desc}</p>
+      <p class="detail__notes">${p.notes}. ${p.use}</p>
+      <p class="detail__price">${p.price} <small>example price</small></p>
+      <p class="detail__fiction">Fictional product. Maison Olivier is a concept demo by WEBAUR — this bottle, the price and the tasting notes are illustrative only.</p>
+      <div class="detail__actions"><button class="btn" type="button" data-demo><span>Add to bag</span></button><a class="detail__back" href="#range">All six</a></div>
+    </div>
+  </article>`).join('');
 
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });

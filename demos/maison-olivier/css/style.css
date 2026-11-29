@@ -86,7 +86,9 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
 .hero__title{margin:0;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.01em}
 .hero__desc{margin:10px 0 0;font-size:13px;line-height:1.6;opacity:.78;max-width:300px;min-height:3.2em}
 .hero__price{margin:14px 0 0;display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-size:21px}
-.hero__shop{margin-left:auto;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.hero__view,.hero__shop{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.hero__view{margin-left:auto}
+.hero__shop{margin-left:16px}
 .hero__price small{font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
 .swap{transition:opacity .35s ease, transform .5s var(--ease-out)}
 .swap.out{opacity:0;transform:translateY(8px)}
@@ -180,6 +182,25 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
 .card__price{font-family:var(--serif);font-size:20px;text-align:right}
 .card__notes{margin:0;font-size:13px;opacity:.65}
 .card__ex{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.5;text-align:right;align-self:center}
+.card__hit{display:block;color:inherit;text-decoration:none}
+
+/* one detail per product, opened by View on the wheel */
+.details{padding:0 var(--pad) clamp(48px,8vw,100px);max-width:1200px;margin:0 auto;display:grid;gap:clamp(36px,6vw,72px)}
+.detail{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;scroll-margin-top:150px}
+.detail__media{position:relative;min-height:clamp(340px,48vh,520px);background:var(--c);display:grid;place-items:center;border-radius:2px;padding-bottom:56px}
+.detail__media img{height:min(70%,440px);width:auto;max-width:none;filter:drop-shadow(0 28px 24px rgba(0,0,0,.28))}
+.detail__tag{position:absolute;left:22px;top:20px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ci)}
+.detail__kicker{margin:0 0 12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.detail h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,60px);line-height:.98;letter-spacing:-.03em}
+.detail__name{margin:12px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.detail__lead{margin:22px 0 0;font-size:16px;line-height:1.65;max-width:38rem}
+.detail__notes{margin:14px 0 0;font-size:14px;line-height:1.6;opacity:.72}
+.detail__price{margin:26px 0 0;font-family:var(--serif);font-size:32px;line-height:1}
+.detail__price small{display:inline-block;margin-left:12px;font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;vertical-align:middle}
+.detail__fiction{margin:18px 0 0;font-size:13px;line-height:1.55;opacity:.62;max-width:36rem}
+.detail__actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:26px}
+.detail .btn{background:var(--c);color:var(--ci)}
+.detail__back{font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* atelier */
 .atelier{background:var(--olive);color:var(--cream);padding:clamp(100px,12vw,170px) var(--pad)}
@@ -248,6 +269,7 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
   .ring{--rd:calc((var(--R) - var(--ph) * .5 - 34px) * 2)}
   .hero__ctrl .lbl{display:none}
   .hero__shop{display:none}
+  .hero__view{margin-left:12px}
   .nav{padding:14px 18px;grid-template-columns:1fr auto}
   .nav__l{display:none}
   .brand{text-align:left;grid-column:1}
@@ -281,6 +303,8 @@ html{transition:--bg .9s var(--ease-wheel), --ink .9s var(--ease-wheel), --arch 
   .range__head{grid-template-columns:1fr}
   .range__note{text-align:left}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+  .detail{grid-template-columns:1fr}
+  .detail__media{min-height:300px}
   .card h3{font-size:18px}.card__price{font-size:16px}
   .card__body{grid-template-columns:1fr;gap:0}
   .card__price,.card__ex{text-align:left}
