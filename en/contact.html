@@ -10,6 +10,7 @@
   <link rel="alternate" hreflang="fi" href="https://webaur.com/contact.html" />
   <link rel="alternate" hreflang="en" href="https://webaur.com/en/contact.html" />
   <link rel="alternate" hreflang="x-default" href="https://webaur.com/contact.html" />
+<script src="../js/lang.js"></script>
   <meta name="theme-color" content="#0E0F0C" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_GB" />
@@ -60,11 +61,11 @@
       <div class="contact-card js-email-wrap">
         <p class="contact-label">Email</p>
         <p class="contact-email"><a href="mailto:hello@webaur.com" data-email-slot>hello@webaur.com</a></p>
-        <p class="muted">Write directly, or use the form — it prepares the email for you.</p>
+        <p class="muted">Write directly, or send the form. The request leaves this page without opening an email app.</p>
       </div>
       <dl class="contact-facts">
         <div><dt>Studio</dt><dd>Independent, based in Finland</dd></div>
-        <div><dt>How to reach us</dt><dd>By email</dd></div>
+        <div><dt>How to reach us</dt><dd>Form or email</dd></div>
         <div><dt>Prices</dt><dd><a href="../en/pricing.html">€490 / €890 / €1,490 / from €2,900</a></dd></div>
         <div><dt>Payment</dt><dd>One-time, no monthly fees</dd></div>
       </dl>
@@ -77,9 +78,12 @@
         </ol>
       </div>
     </aside>
-    <form class="contact-form" name="contact" action="mailto:hello@webaur.com" method="post" enctype="text/plain" novalidate>
+    <form class="contact-form" name="contact" method="post" action="#form" novalidate>
       <h2 class="form-title">Request a quote</h2>
-      <p class="hp" aria-hidden="true"><label>Company website <input type="text" name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+      <input type="hidden" name="access_key" value="" />
+      <input type="hidden" name="subject" value="Quote request" />
+      <input type="hidden" name="from_name" value="WEBAUR" />
+      <p class="hp" aria-hidden="true"><label>Company website <input type="text" name="company-website" tabindex="-1" autocomplete="off" /></label><label>Bot check <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></p>
       <div class="field-row">
         <div class="field">
           <label for="name">Name</label>
@@ -131,8 +135,8 @@
         <input id="consent" type="checkbox" name="consent" value="yes" required />
         <span>I agree that WEBAUR may use this information to reply to my enquiry. Read the <a href="../en/privacy.html">privacy policy</a>.</span>
       </label>
-      <button class="btn btn-accent btn-block" type="submit" data-label="Open the email">Open the email</button>
-      <p class="form-note">The button opens your own email app with the message filled in. It is sent only when you press Send there. If nothing opens, write to <a href="mailto:hello@webaur.com" data-email-slot>hello@webaur.com</a>.</p>
+      <button class="btn btn-accent btn-block" type="submit" data-label="Send request">Send request</button>
+      <p class="form-note">The form sends your request directly to <a href="mailto:hello@webaur.com" data-email-slot>hello@webaur.com</a>. If sending fails, write to that address yourself.</p>
       <div class="form-alert" id="form-status" hidden tabindex="-1" role="status" aria-live="polite"></div>
     </form>
   </div>

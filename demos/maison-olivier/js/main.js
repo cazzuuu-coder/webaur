@@ -6,12 +6,12 @@
   const CAPTURE = !!window.__capture; // deterministic recording mode
 
   const P = [
-    { id:'vierge',   name:'Vierge',    fr:'Huile d’Olive Vierge Extra', notes:'Green almond, artichoke, peppery finish', desc:'Our house oil. Green almond, artichoke and a gentle peppery finish — for every day.', price:'€28', size:'500 ml', h:1,   bg:'#34401f', ink:'#efe6d2', arch:'#47562e', tag:'Olive oil' },
-    { id:'citron',   name:'Citron',    fr:'Huile d’Olive au Citron',    notes:'Whole lemons, cold-pressed with the olives', desc:'Pressed together with whole lemons. Bright and floral — made for fish and summer salads.', price:'€22', size:'250 ml', h:.86, bg:'#d6a11e', ink:'#2b2108', arch:'#e1b33e', tag:'Infused oil' },
-    { id:'tapenade', name:'Tapenade',  fr:'Tapenade Noire',             notes:'Black olives, capers, pounded by hand', desc:'Black olives and capers, pounded by hand in small batches. Spread thickly on warm bread.', price:'€12', size:'100 g',  h:.66, bg:'#ad5238', ink:'#f7ebdd', arch:'#ba6046', tag:'Preserve' },
-    { id:'confits',  name:'Confits',   fr:'Citrons Confits',            notes:'Lemons cured slowly in salt and bay', desc:'Whole lemons cured slowly in salt and bay leaf. Soft, sharp and deeply aromatic.', price:'€16', size:'250 g', h:.86, bg:'#78855a', ink:'#f5f0e1', arch:'#849166', tag:'Preserve' },
-    { id:'grandcru', name:'Grand Cru', fr:'Huile d’Olive Grand Cru',     notes:'Single terrace, oldest trees', desc:'A single-terrace oil from our oldest trees, pressed once a year and tinned to keep out the light.', price:'€36', size:'500 ml', h:.92, bg:'#e7dbc4', ink:'#2b2a1c', arch:'#ddcfb3', tag:'Olive oil' },
-    { id:'lavande',  name:'Lavande',   fr:'Miel de Lavande',            notes:'Pale, creamy, from the plateau', desc:'Pale, creamy honey from hives set among the lavender of the Haute-Provence plateau.', price:'€18', size:'250 g', h:.74, bg:'#877c9f', ink:'#f7f1ea', arch:'#9389aa', tag:'Honey' },
+    { id:'vierge',   name:'Vierge',    fr:'Huile d’Olive Vierge Extra', notes:'Green almond, artichoke, peppery finish', desc:'Our house oil. Green almond, artichoke and a gentle peppery finish — for every day.', price:'€28', size:'500 ml', h:1,   bg:'#34401f', ink:'#efe6d2', arch:'#47562e', tag:'Olive oil', w:218, hpx:900, sw:116 },
+    { id:'citron',   name:'Citron',    fr:'Huile d’Olive au Citron',    notes:'Whole lemons, cold-pressed with the olives', desc:'Pressed together with whole lemons. Bright and floral — made for fish and summer salads.', price:'€22', size:'250 ml', h:.86, bg:'#d6a11e', ink:'#2b2108', arch:'#e1b33e', tag:'Infused oil', w:308, hpx:900, sw:164 },
+    { id:'tapenade', name:'Tapenade',  fr:'Tapenade Noire',             notes:'Black olives, capers, pounded by hand', desc:'Black olives and capers, pounded by hand in small batches. Spread thickly on warm bread.', price:'€12', size:'100 g',  h:.66, bg:'#ad5238', ink:'#f7ebdd', arch:'#ba6046', tag:'Preserve', w:516, hpx:695, sw:356 },
+    { id:'confits',  name:'Confits',   fr:'Citrons Confits',            notes:'Lemons cured slowly in salt and bay', desc:'Whole lemons cured slowly in salt and bay leaf. Soft, sharp and deeply aromatic.', price:'€16', size:'250 g', h:.86, bg:'#78855a', ink:'#f5f0e1', arch:'#849166', tag:'Preserve', w:528, hpx:900, sw:282 },
+    { id:'grandcru', name:'Grand Cru', fr:'Huile d’Olive Grand Cru',     notes:'Single terrace, oldest trees', desc:'A single-terrace oil from our oldest trees, pressed once a year and tinned to keep out the light.', price:'€36', size:'500 ml', h:.92, bg:'#e7dbc4', ink:'#2b2a1c', arch:'#ddcfb3', tag:'Olive oil', w:468, hpx:900, sw:250 },
+    { id:'lavande',  name:'Lavande',   fr:'Miel de Lavande',            notes:'Pale, creamy, from the plateau', desc:'Pale, creamy honey from hives set among the lavender of the Haute-Provence plateau.', price:'€18', size:'250 g', h:.74, bg:'#877c9f', ink:'#f7f1ea', arch:'#9389aa', tag:'Honey', w:642, hpx:802, sw:384 },
   ];
   const N = P.length, SLOTS = 18;
 
@@ -21,7 +21,7 @@
     const p = P[i % N];
     const s = document.createElement('div');
     s.className = 'slot'; s.style.setProperty('--i', i);
-    s.innerHTML = `<div class="prod" data-slot="${i}" style="--h:${p.h};--k:${i % 6}"><div class="prod__float"><img src="img/${p.id}.webp" alt="" draggable="false" decoding="async" ${i < 2 || i > 15 ? '' : 'loading="lazy"'}></div><span class="prod__label">${p.name} · ${p.price}</span></div>`;
+    s.innerHTML = `<div class="prod" data-slot="${i}" style="--h:${p.h};--k:${i % 6}"><div class="prod__float"><img src="img/${p.id}.webp" srcset="img/${p.id}-sm.webp ${p.sw}w, img/${p.id}.webp ${p.w}w" sizes="(max-width: 760px) 180px, 280px" width="${p.w}" height="${p.hpx}" alt="" draggable="false" decoding="async"></div><span class="prod__label">${p.name} · ${p.price}</span></div>`;
     wheel.appendChild(s);
   }
   /* arch words */
@@ -53,8 +53,19 @@
   const elIdx = $('.js-idx'), elFr = $('.js-fr'), elDesc = $('.js-desc'), elPrice = $('.js-price');
   const swapEls = [elFr, elDesc, elPrice.parentElement];
   swapEls.forEach(e => e.classList.add('swap'));
-  function setTheme(p) { root.style.setProperty('--bg', p.bg); root.style.setProperty('--ink', p.ink); root.style.setProperty('--arch', p.arch);
-    $('meta[name="theme-color"]').setAttribute('content', p.bg); }
+  function setTheme(p) {
+    root.style.setProperty('--bg', p.bg);
+    root.style.setProperty('--ink', p.ink);
+    root.style.setProperty('--ink-fixed', p.ink);
+    root.style.setProperty('--arch', p.arch);
+    $('meta[name="theme-color"]').setAttribute('content', p.bg);
+  }
+  function markTurning() {
+    if (reduce) return;
+    root.classList.add('is-turning');
+    clearTimeout(markTurning._t);
+    markTurning._t = setTimeout(() => root.classList.remove('is-turning'), 900);
+  }
   function apply(newIdx, newStep, instant) {
     const prevStep = step; step = newStep;
     stick.style.setProperty('--step', step);
@@ -63,6 +74,7 @@
     const dir = Math.sign(step - prevStep) || 1;
     if (newIdx === idx && !instant) return;
     const old = idx; idx = newIdx; const p = P[idx];
+    if (!instant) markTurning();
     setTheme(p);
     words.forEach((w, i) => { w.classList.toggle('is-on', i === idx); w.classList.toggle('is-prev', i !== idx && (dir > 0 ? true : false)); });
     // words that are not on: entering side depends on direction; set non-active ones to the side they should exit/enter from
@@ -112,8 +124,21 @@
   apply(0, 0, true);
 
   /* ---------- intro ---------- */
-  const firstImgs = $$('.wheel img').slice(0, 2).concat($$('.wheel img').slice(-2));
-  Promise.all([document.fonts ? document.fonts.ready : 0, ...firstImgs.map(i => i.decode ? i.decode().catch(() => {}) : 0)]).then(() => {
+  function warmProduct(id, file) {
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = file;
+    return im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+  }
+  // Decode every product (and its small variant) in the background so a later
+  // slide does not pay the decode cost mid-transition. The intro itself only
+  // waits for the bottles that are actually on screen.
+  Promise.all(P.flatMap(p => [
+    warmProduct(p.id, `img/${p.id}.webp`),
+    warmProduct(p.id, `img/${p.id}-sm.webp`)
+  ])).catch(() => {});
+  const visibleImgs = $$('.wheel .prod:not(.is-far) img');
+  Promise.all([document.fonts ? document.fonts.ready : 0, ...visibleImgs.map(i => i.decode ? i.decode().catch(() => {}) : 0)]).then(() => {
     requestAnimationFrame(() => { root.classList.add('is-intro'); requestAnimationFrame(() => { root.classList.remove('is-loading'); setTimeout(() => root.classList.remove('is-intro'), 2000); window.__ready = true; }); });
   });
   setTimeout(() => { root.classList.remove('is-loading'); window.__ready = true; }, 3500);
