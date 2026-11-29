@@ -41,6 +41,23 @@
   if (!demo) return;
 
   var fi = lang() === "fi";
+  // Older demos hard-code the Finnish portfolio; newer ones hard-code English.
+  // Point both at the visitor's language, and keep the package anchor.
+  var studioLinks = document.querySelectorAll("a[href]");
+  for (var n = 0; n < studioLinks.length; n++) {
+    var node = studioLinks[n];
+    var raw = node.getAttribute("href");
+    if (!raw || raw.indexOf("://") !== -1) continue;
+    var hash = "";
+    var pathOnly = raw;
+    var hashAt = raw.indexOf("#");
+    if (hashAt !== -1) { hash = raw.slice(hashAt); pathOnly = raw.slice(0, hashAt); }
+    var file = pathOnly.match(/(?:^|\/)(?:en\/)?(work|pricing)\.html$/);
+    if (!file) continue;
+    var dir = pathOnly.replace(/(?:en\/)?(work|pricing)\.html$/, "");
+    node.setAttribute("href", dir + (fi ? "" : "en/") + file[1] + ".html" + hash);
+  }
+
   var link = document.createElement("a");
   link.className = "webaur-back";
   link.href = (fi ? "../../work.html#" : "../../en/work.html#") + ANCHOR[demo];
