@@ -24,6 +24,7 @@ Canonical, Open Graph and sitemap URLs use `https://webaur.com/` (`SITE` and `SI
 - Finnish (default): `index.html`, `services.html`, `pricing.html`, `work.html`, `about.html`, `contact.html`, `privacy.html`, `thanks.html`, `404.html`, and `work/*.html`
 - English: the same files under `en/`
 - Every studio page has an `hreflang` set (`fi`, `en`, `x-default` → Finnish) and a FI / EN switcher
+- `js/lang.js` is included from the `<head>` of every HTML page, including concept demos. On the first visit it sends Finnish browsers (`navigator.languages` contains `fi`) to the Finnish page and everyone else to the English counterpart of the same URL. Search-engine and link-preview bots are not redirected. Choosing FI or EN in the switcher stores `webaur-lang` in `localStorage`; after that the script does not redirect again, so a direct link stays on the page that was opened. Demos have no translated twin, so the script leaves them in place.
 - Concept demos keep their own brand language. Portfolio descriptions around them are translated.
 
 The Finnish copy was written to sound like natural professional Finnish. A native speaker should still proofread it before launch.
@@ -50,15 +51,15 @@ Portfolio screenshots live in `images/work/{hale,alto,maison}/` as AVIF, WebP an
 ```js
 window.WEBAUR_SITE = {
   CONTACT_EMAIL: "hello@webaur.com",
-  FORMSPREE_ID: ""
+  WEB3FORMS_ACCESS_KEY: "YOUR_WEB3FORMS_ACCESS_KEY"
 };
 ```
 
-- With only `CONTACT_EMAIL` set (current setup), the form validates the fields and opens the visitor's own email app with a prepared message to that address (subject "Projektikysely – {business}" / "Project enquiry – {business}"). Nothing is sent until the visitor presses Send in their email app, and the page says so.
-- If `FORMSPREE_ID` is set, the form is sent through Formspree instead and the button label changes to "Lähetä viesti" / "Send message".
-- The address is also written into the HTML (footer, contact, privacy, thanks) by `_tools/build_pages.py` (`EMAIL`), so it shows without JavaScript. Keep the two values the same.
+- The quote form validates required fields, ignores a filled honeypot, and posts to Web3Forms (`https://api.web3forms.com/submit`). Web3Forms emails the message to the inbox that owns the access key. The button says "Lähetä tarjouspyyntö" / "Send request". A small `mailto:` link stays under the form as a fallback. The page does not open the visitor's email app.
+- The access key is public by design (it is not a secret) but this repo does not contain a real one. Until `YOUR_WEB3FORMS_ACCESS_KEY` is replaced, submit shows an error and nothing is sent. Create a key at [web3forms.com](https://web3forms.com) for `hello@webaur.com`, copy it from that inbox, and paste it into `WEB3FORMS_ACCESS_KEY`.
+- The address is also written into the HTML (footer, contact, privacy, thanks), so it shows without JavaScript. Keep it the same as `CONTACT_EMAIL`.
 
-**Important:** the `hello@webaur.com` mailbox must be created before messages can arrive. Until then, emails sent to the address will bounce.
+**Important:** the `hello@webaur.com` mailbox must exist before messages can arrive. Until then, mail to that address will bounce.
 
 Budget can be pre-filled with `?package=starter|business|premium#form`.
 

@@ -5,13 +5,14 @@
   const header = document.querySelector(".site-header");
   const cfg = window.WEBAUR_SITE || {};
   const email = String(cfg.CONTACT_EMAIL || "").trim();
-  const formspreeRaw = String(cfg.FORMSPREE_ID || "").trim();
   const fi = document.documentElement.lang === "fi";
+  const WEB3_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3_PLACEHOLDER = "YOUR_WEB3FORMS_ACCESS_KEY";
 
-  function formspreeUrl() {
-    if (!formspreeRaw) return "";
-    if (/^https?:\/\//i.test(formspreeRaw)) return formspreeRaw;
-    return "https://formspree.io/f/" + formspreeRaw.replace(/^\/+/, "");
+  function web3Key() {
+    const key = String(cfg.WEB3FORMS_ACCESS_KEY || "").trim();
+    if (!key || key === WEB3_PLACEHOLDER || /^YOUR_/i.test(key)) return "";
+    return key;
   }
 
   function setMenu(open) {
@@ -87,39 +88,36 @@
 
   var form = document.querySelector("form[name='contact']");
   if (form) {
-    var endpoint = formspreeUrl();
     var alertBox = document.getElementById("form-status");
     var submitBtn = form.querySelector("[type='submit']");
+    var accessKey = form.querySelector("[name='access_key']");
     var i18n = fi ? {
       required: "Tämä kenttä on pakollinen.",
       email: "Anna kelvollinen sähköpostiosoite.",
       consent: "Tarvitsemme suostumuksesi, jotta voimme vastata viestiisi.",
       sending: "Lähetetään…",
-      success: "Kiitos, viestisi on vastaanotettu. Palaamme asiaan mahdollisimman pian.",
-      error: "Lähetys ei onnistunut. Yritä uudelleen tai käytä sähköpostia, jos osoite on näkyvissä.",
-      mailto: "Sähköpostiohjelmasi avautuu nyt, ja viesti on valmiiksi täytetty. Tarkista se ja paina siellä Lähetä. Viestiä ei ole lähetetty ennen sitä. Jos mitään ei avautunut, kirjoita suoraan osoitteeseen ",
-      unconfigured: "Lomakkeen lähetystä ei ole vielä otettu käyttöön, joten viestiä ei lähetetty. Yritä myöhemmin uudelleen.",
-      send: "Lähetä viesti",
-      subject: "Projektikysely",
-      yes: "kyllä", no: "ei"
+      success: "Kiitos. Tarjouspyyntö on lähetetty, ja vastaamme sähköpostitse.",
+      error: "Lähetys ei onnistunut. Yritä uudelleen tai kirjoita suoraan osoitteeseen ",
+      unconfigured: "Lomakkeen lähetystä ei ole vielä otettu käyttöön, joten viestiä ei lähetetty. Kirjoita suoraan osoitteeseen ",
+      send: "Lähetä tarjouspyyntö",
+      subject: "Tarjouspyyntö"
     } : {
       required: "This field is required.",
       email: "Please enter a valid email address.",
       consent: "Please confirm we may use this information to reply.",
       sending: "Sending…",
-      success: "Thank you — your message has been received. We will get back to you as soon as we can.",
-      error: "The message could not be sent. Please try again, or use the email address on this page if one is shown.",
-      mailto: "Your email app is opening with the message filled in. Check it and press Send there — nothing has been sent until you do. If nothing opened, write directly to ",
-      unconfigured: "Sending is not switched on for this form yet, so no message was sent. Please try again later.",
-      send: "Send message",
-      subject: "Project enquiry",
-      yes: "yes", no: "no"
+      success: "Thank you. Your request has been sent, and we will reply by email.",
+      error: "The request could not be sent. Please try again, or write directly to ",
+      unconfigured: "Sending is not switched on for this form yet, so nothing was sent. Write directly to ",
+      send: "Send request",
+      subject: "Quote request"
     };
 
-    if (endpoint && submitBtn) {
+    if (submitBtn) {
       submitBtn.textContent = i18n.send;
       submitBtn.setAttribute("data-label", i18n.send);
     }
+    if (accessKey) accessKey.value = web3Key();
 
     function showAlert(kind, text, mail) {
       if (!alertBox) return;
@@ -181,73 +179,58 @@
       });
     });
 
-    function labelFor(el) {
-      var l = el.id && form.querySelector("label[for='" + el.id + "']");
-      var t = l ? l.textContent : el.name;
-      return t.replace(/\s*\((valinnainen|optional)\)\s*/i, "").trim();
-    }
-
     function fieldValue(name) {
       var el = form.elements[name];
       return el ? String(el.value || "").trim() : "";
-    }
-
-    function bodyText() {
-      var lines = [];
-      var message = "";
-      Array.from(form.elements).forEach(function (el) {
-        if (!el.name || el.type === "submit" || el.name === "company-website") return;
-        if (el.name === "message") { message = el.value.trim(); return; }
-        if (el.type === "checkbox") { lines.push((fi ? "Suostumus" : "Consent") + ": " + (el.checked ? i18n.yes : i18n.no)); return; }
-        var lbl = el.getAttribute("data-mail-label") || labelFor(el);
-        var v = el.tagName === "SELECT" ? (el.value ? el.options[el.selectedIndex].text : "") : el.value.trim();
-        if (v) lines.push(lbl + ": " + v);
-      });
-      return (fi ? "Hei WEBAUR,\n\n" : "Hello WEBAUR,\n\n") + message + "\n\n---\n" + lines.join("\n") + "\n";
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!validate()) return;
       var hp = form.querySelector("[name='company-website']");
-      if (hp && hp.value) return;
+      var bot = form.querySelector("[name='botcheck']");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
 
-      if (endpoint) {
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = i18n.sending; }
-        var data = new FormData(form);
-        data.delete("company-website");
-        fetch(endpoint, {
-          method: "POST",
-          body: data,
-          headers: { Accept: "application/json" }
-        }).then(function (res) {
-          if (!res.ok) throw new Error("formspree");
+      var key = web3Key();
+      if (!key) {
+        form.classList.add("is-unconfigured");
+        showAlert("info", i18n.unconfigured, email);
+        return;
+      }
+
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = i18n.sending; }
+      var data = new FormData(form);
+      data.delete("company-website");
+      data.set("access_key", key);
+      var business = fieldValue("business");
+      data.set("subject", i18n.subject + (business ? " – " + business : ""));
+      data.set("from_name", fieldValue("name") || "WEBAUR");
+      var budget = form.querySelector("#budget");
+      if (budget && budget.value && budget.selectedIndex >= 0) {
+        data.set("budget", budget.options[budget.selectedIndex].text);
+      }
+      var visitorEmail = fieldValue("email");
+      if (visitorEmail) data.set("replyto", visitorEmail);
+
+      fetch(WEB3_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" }
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok || !body || body.success !== true) throw new Error("web3forms");
           form.reset();
+          if (accessKey) accessKey.value = key;
           showAlert("success", i18n.success);
-        }).catch(function () {
-          showAlert("error", i18n.error);
-        }).finally(function () {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = submitBtn.getAttribute("data-label") || (fi ? "Lähetä viesti" : "Send message");
-          }
         });
-        return;
-      }
-
-      if (email) {
-        var business = fieldValue("business");
-        var subject = i18n.subject + (business ? " – " + business : "");
-        var href = "mailto:" + email +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(bodyText());
-        showAlert("info", i18n.mailto, email);
-        window.location.href = href;
-        return;
-      }
-
-      form.classList.add("is-unconfigured");
-      showAlert("info", i18n.unconfigured);
+      }).catch(function () {
+        showAlert("error", i18n.error, email);
+      }).finally(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitBtn.getAttribute("data-label") || i18n.send;
+        }
+      });
     });
   }
 })();

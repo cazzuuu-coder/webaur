@@ -1,19 +1,31 @@
 /* WEBAUR site configuration. This is the only file you need to edit for
    contact setup.
 
-   CONTACT_EMAIL  — shown as a link in the footer and on the contact and
-                    privacy pages. The contact form opens the visitor's own
-                    email app with a prepared message to this address
-                    (mailto), so nothing is sent until they press Send there.
-                    The address is also written into the HTML by
-                    _tools/build_pages.py (EMAIL); keep the two the same.
+   CONTACT_EMAIL  — shown as a mailto fallback in the footer, on the contact
+                    page and in the privacy policy. The quote form also names
+                    this address as the inbox that receives submissions.
                     Leave empty to hide the address everywhere.
 
-   FORMSPREE_ID   — optional Formspree form id, or a full
-                    https://formspree.io/f/… URL. When set, the form is
-                    sent through Formspree instead of opening an email app.
+   WEB3FORMS_ACCESS_KEY
+                    Public access key from https://web3forms.com (free).
+                    The key is meant to live in frontend code; it is not a
+                    secret. The contact form posts to
+                    https://api.web3forms.com/submit and Web3Forms emails the
+                    message to the inbox that created the key.
+
+                    Until you replace the placeholder below, the form does not
+                    send. Visitors see an error and can use the mailto link.
+
+                    What to do:
+                    1. Open https://web3forms.com and create an access key for
+                       hello@webaur.com.
+                    2. Open the email that arrives at hello@webaur.com and copy
+                       the access key.
+                    3. Paste it below, replacing YOUR_WEB3FORMS_ACCESS_KEY.
+                    4. In the Web3Forms dashboard, confirm submissions are
+                       delivered to hello@webaur.com.
 */
 window.WEBAUR_SITE = {
   CONTACT_EMAIL: "hello@webaur.com",
-  FORMSPREE_ID: ""
+  WEB3FORMS_ACCESS_KEY: "YOUR_WEB3FORMS_ACCESS_KEY"
 };
