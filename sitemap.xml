@@ -1,23 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://webaur.com/</loc></url>
-  <url><loc>https://webaur.com/en/</loc></url>
-  <url><loc>https://webaur.com/services.html</loc></url>
-  <url><loc>https://webaur.com/en/services.html</loc></url>
-  <url><loc>https://webaur.com/pricing.html</loc></url>
-  <url><loc>https://webaur.com/en/pricing.html</loc></url>
-  <url><loc>https://webaur.com/about.html</loc></url>
-  <url><loc>https://webaur.com/en/about.html</loc></url>
-  <url><loc>https://webaur.com/contact.html</loc></url>
-  <url><loc>https://webaur.com/en/contact.html</loc></url>
-  <url><loc>https://webaur.com/privacy.html</loc></url>
-  <url><loc>https://webaur.com/en/privacy.html</loc></url>
-  <url><loc>https://webaur.com/work.html</loc></url>
-  <url><loc>https://webaur.com/en/work.html</loc></url>
-  <url><loc>https://webaur.com/work/barber-studio.html</loc></url>
-  <url><loc>https://webaur.com/en/work/barber-studio.html</loc></url>
-  <url><loc>https://webaur.com/work/detailing.html</loc></url>
-  <url><loc>https://webaur.com/en/work/detailing.html</loc></url>
-  <url><loc>https://webaur.com/work/maison-cafe.html</loc></url>
-  <url><loc>https://webaur.com/en/work/maison-cafe.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://webaur.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/" />
+  </url>
+  <url>
+    <loc>https://webaur.com/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/services.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/services.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/services.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/services.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/services.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/pricing.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/pricing.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/pricing.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/pricing.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/about.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/about.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/about.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/about.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/contact.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/contact.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/contact.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/privacy.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/privacy.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/barber-studio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/barber-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/barber-studio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/barber-studio.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/barber-studio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/barber-studio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/barber-studio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/barber-studio.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/detailing.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/detailing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/detailing.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/detailing.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/detailing.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/detailing.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/detailing.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/detailing.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/maison-cafe.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/maison-cafe.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/maison-cafe.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/maison-cafe.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/maison-cafe.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/maison-cafe.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/maison-cafe.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/maison-cafe.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/kaari-bike-works.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/kaari-bike-works.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/kaari-bike-works.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/kaari-bike-works.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/kaari-bike-works.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/kaari-bike-works.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/kaari-bike-works.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/kaari-bike-works.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/ankkuri-physio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/ankkuri-physio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/ankkuri-physio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/ankkuri-physio.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/ankkuri-physio.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/ankkuri-physio.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/ankkuri-physio.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/ankkuri-physio.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/kaamos-cabins.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/kaamos-cabins.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/kaamos-cabins.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/kaamos-cabins.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/kaamos-cabins.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/kaamos-cabins.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/kaamos-cabins.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/kaamos-cabins.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/work/maison-olivier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/maison-olivier.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/maison-olivier.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/maison-olivier.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/maison-olivier.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/maison-olivier.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/maison-olivier.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/maison-olivier.html" />
+  </url>
 </urlset>

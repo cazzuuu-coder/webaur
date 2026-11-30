@@ -206,9 +206,19 @@
 
   /* ---------- scrub video ---------- */
   const pour = $('#pour'), vid = $('.pour__video'), bar = $('.pour__bar');
-  vid.src = matchMedia('(max-width: 700px)').matches ? 'media/pour-720sq.mp4' : 'media/pour-1600.mp4';
-  $$('source', vid).forEach(s => s.remove());
-  vid.load();
+  let pourLoaded = false;
+  function loadPour() {
+    if (pourLoaded) return;
+    pourLoaded = true;
+    vid.src = matchMedia('(max-width: 700px)').matches ? 'media/pour-720sq.mp4' : 'media/pour-1600.mp4';
+    vid.load();
+  }
+  if ('IntersectionObserver' in window) {
+    const pourIO = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { loadPour(); pourIO.disconnect(); }
+    }, { rootMargin: '240px 0px' });
+    pourIO.observe(pour);
+  } else loadPour();
   let vT = 0, vTarget = 0, dur = 8;
   vid.addEventListener('loadedmetadata', () => { dur = vid.duration || 8; });
   const unlock = () => { vid.play().then(() => vid.pause()).catch(() => {}); removeEventListener('touchstart', unlock); };
