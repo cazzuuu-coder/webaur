@@ -100,17 +100,7 @@
     const i = idxFromScroll();
     if (i !== idx) apply(i, i + lap * N);
   }
-  function showProduct(i) {
-    const dest = document.getElementById('product-' + P[i].id);
-    if (!dest) return;
-    viewLock = true;
-    const hash = '#product-' + P[i].id;
-    if (location.hash !== hash) history.pushState(null, '', hash);
-    dest.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    const release = () => { viewLock = false; };
-    addEventListener('scrollend', release, { once: true });
-    setTimeout(release, reduce ? 40 : 1600);
-  }
+  function showProduct(i) { openSheet(i); }
   function goTo(i, dir) {
     if (reduce || hero.offsetHeight <= innerHeight + 5) { // no scroll range → free stepping
       const ns = dir ? step + dir : step + (i - idx); apply(((ns % N) + N) % N, ns); return; }
@@ -174,23 +164,174 @@
     cur.style.setProperty('--cl', inHero ? 'var(--bg)' : '#f3ecdf'); }
 
   /* ---------- range cards ---------- */
-  $('.cards').innerHTML = P.map((p, i) => `<li class="card reveal" style="--d:${i % 3};--c:${p.bg};--ci:${p.ink};--h:${p.h}">
+  const GROUP = { vierge:'oil', citron:'oil', tapenade:'preserve', confits:'preserve', grandcru:'oil', lavande:'honey' };
+  const SIZES = {
+    vierge: [{ label:'250 ml', price:18 }, { label:'500 ml', price:28 }, { label:'1 L', price:46 }],
+    citron: [{ label:'250 ml', price:22 }, { label:'500 ml', price:36 }],
+    tapenade: [{ label:'100 g', price:12 }, { label:'180 g', price:16 }],
+    confits: [{ label:'250 g', price:16 }, { label:'450 g', price:24 }],
+    grandcru: [{ label:'250 ml', price:24 }, { label:'500 ml', price:36 }],
+    lavande: [{ label:'125 g', price:11 }, { label:'250 g', price:18 }]
+  };
+  const SCENES = {
+    vierge: [['img/vierge.webp','Bottle of Huile d’Olive Vierge Extra','bottle'],['img/vierge.webp','Label of the house oil','label'],['img/mill.webp','Olives crushed on a granite millstone','place']],
+    citron: [['img/citron.webp','Bottle of lemon olive oil','bottle'],['img/citron.webp','Label of the lemon oil','label'],['img/boutique.webp','The tasting counter in the boutique','place']],
+    tapenade: [['img/tapenade.webp','Jar of black olive tapenade','bottle'],['img/tapenade.webp','Label of the tapenade','label'],['img/harvest.webp','Freshly picked olives in a basket','place']],
+    confits: [['img/confits.webp','Jar of preserved lemons','bottle'],['img/confits.webp','Label of the preserved lemons','label'],['img/grove.webp','Olive trees on the terraces above Grasse','place']],
+    grandcru: [['img/grandcru.webp','Tin of Grand Cru olive oil','bottle'],['img/grandcru.webp','Label of the Grand Cru tin','label'],['img/grove.webp','The oldest trees on a single terrace','place']],
+    lavande: [['img/lavande.webp','Jar of lavender honey','bottle'],['img/lavande.webp','Label of the lavender honey','label'],['img/boutique.webp','Jars on the oak shelves of the boutique','place']]
+  };
+
+  $('.cards').innerHTML = P.map((p, i) => `<li class="card reveal" data-group="${GROUP[p.id]}" style="--d:${i % 3};--c:${p.bg};--ci:${p.ink};--h:${p.h}">
     <a class="card__hit" href="#product-${p.id}"><div class="card__media"><span class="card__tag">${p.tag}</span><img src="img/${p.id}.webp" alt="${p.fr} by Maison Olivier" loading="lazy" decoding="async"></div>
     <div class="card__body"><h3>${p.fr.replace('Huile d’Olive ', 'Huile ')}</h3><span class="card__price">${p.price}</span><p class="card__notes">${p.notes} · ${p.size}</p><span class="card__ex">Example price</span></div></a></li>`).join('');
 
-  $('.details').innerHTML = P.map((p, i) => `<article class="detail" id="product-${p.id}" style="--c:${p.bg};--ci:${p.ink}">
-    <div class="detail__media"><span class="detail__tag">${p.tag}</span><img src="img/${p.id}.webp" alt="${p.fr} by Maison Olivier" width="${p.w}" height="${p.hpx}" loading="lazy" decoding="async"></div>
-    <div class="detail__copy">
-      <p class="detail__kicker">${String(i + 1).padStart(2, '0')} — ${p.name}</p>
-      <h2>${p.fr}</h2>
-      <p class="detail__name">${p.size}</p>
-      <p class="detail__lead">${p.desc}</p>
-      <p class="detail__notes">${p.notes}. ${p.use}</p>
-      <p class="detail__price">${p.price} <small>example price</small></p>
-      <p class="detail__fiction">Fictional product. Maison Olivier is a concept demo by WEBAUR — this bottle, the price and the tasting notes are illustrative only.</p>
-      <div class="detail__actions"><button class="btn" type="button" data-demo><span>Add to bag</span></button><a class="detail__back" href="#range">All six</a></div>
-    </div>
-  </article>`).join('');
+  /* ---------- product sheet + bag ---------- */
+  const sheet = $('#sheet'), cart = $('#cart');
+  const sheetImg = $('#sheet-img');
+  let sheetIdx = 0, shotIdx = 0, sizeIdx = 0, qty = 1;
+  const bagItems = [];
+
+  function money(n) { return '€' + n; }
+  function sizesOf(i) { return SIZES[P[i].id]; }
+  function scenesOf(i) { return SCENES[P[i].id]; }
+
+  function paintShot() {
+    const sc = scenesOf(sheetIdx)[shotIdx];
+    sheetImg.src = sc[0];
+    sheetImg.alt = sc[1];
+    sheetImg.classList.toggle('is-label', sc[2] === 'label');
+    sheetImg.classList.toggle('is-place', sc[2] === 'place');
+    $$('#sheet-thumbs button').forEach((b, i) => b.setAttribute('aria-selected', i === shotIdx ? 'true' : 'false'));
+  }
+  function paintSheet() {
+    const p = P[sheetIdx];
+    const sizes = sizesOf(sheetIdx);
+    if (sizeIdx >= sizes.length) sizeIdx = 0;
+    sheet.style.setProperty('--c', p.bg);
+    sheet.style.setProperty('--ci', p.ink);
+    $('#sheet-tag').textContent = p.tag;
+    $('#sheet-count').textContent = String(sheetIdx + 1).padStart(2, '0') + ' / 06';
+    $('#sheet-title').textContent = p.fr;
+    $('#sheet-notes').textContent = p.notes;
+    $('#sheet-lead').textContent = p.desc;
+    $('#sheet-use').textContent = p.use;
+    $('#sheet-sizes').innerHTML = sizes.map((s, i) => `<label class="size${i === sizeIdx ? ' is-on' : ''}"><input type="radio" name="olivier-size" value="${i}"${i === sizeIdx ? ' checked' : ''}><span>${s.label}</span><b>${money(s.price)}</b></label>`).join('');
+    $('#qty-val').textContent = String(qty);
+    $('#sheet-add span').textContent = 'Add to bag · ' + money(sizes[sizeIdx].price * qty);
+    $('#sheet-added').hidden = true;
+    $('#sheet-thumbs').innerHTML = scenesOf(sheetIdx).map((sc, i) => `<button type="button" role="tab" aria-label="${sc[1]}" aria-selected="${i === shotIdx ? 'true' : 'false'}"><img src="${sc[0]}" alt=""></button>`).join('');
+    paintShot();
+    $$('#sheet-sizes input').forEach(input => input.addEventListener('change', () => {
+      sizeIdx = +input.value; qty = 1; paintSheet();
+    }));
+    $$('#sheet-thumbs button').forEach((b, i) => b.addEventListener('click', () => { shotIdx = i; paintShot(); }));
+  }
+  function openSheet(i) {
+    if (i < 0 || i >= N) return;
+    sheetIdx = i; shotIdx = 0; sizeIdx = Math.min(1, sizesOf(i).length - 1); qty = 1;
+    paintSheet();
+    if (!sheet.open) sheet.showModal();
+    const hash = '#product-' + P[i].id;
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  }
+  function closeSheet() {
+    if (sheet.open) sheet.close();
+    if (location.hash.startsWith('#product-')) history.replaceState(null, '', location.pathname + location.search);
+  }
+  $('#sheet-close').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+  sheet.addEventListener('cancel', e => { e.preventDefault(); closeSheet(); });
+  $('#sheet-prevp').addEventListener('click', () => openSheet((sheetIdx + N - 1) % N));
+  $('#sheet-nextp').addEventListener('click', () => openSheet((sheetIdx + 1) % N));
+  $('#sheet-prev').addEventListener('click', () => { shotIdx = (shotIdx + scenesOf(sheetIdx).length - 1) % scenesOf(sheetIdx).length; paintShot(); });
+  $('#sheet-next').addEventListener('click', () => { shotIdx = (shotIdx + 1) % scenesOf(sheetIdx).length; paintShot(); });
+  $('#qty-minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); $('#qty-val').textContent = String(qty); $('#sheet-add span').textContent = 'Add to bag · ' + money(sizesOf(sheetIdx)[sizeIdx].price * qty); });
+  $('#qty-plus').addEventListener('click', () => { qty = Math.min(6, qty + 1); $('#qty-val').textContent = String(qty); $('#sheet-add span').textContent = 'Add to bag · ' + money(sizesOf(sheetIdx)[sizeIdx].price * qty); });
+
+  function bagCount() { return bagItems.reduce((n, it) => n + it.qty, 0); }
+  function renderBag() {
+    const n = bagCount();
+    $('.bag__n').textContent = String(n);
+    $('#open-bag').setAttribute('aria-label', 'Open bag, ' + n + (n === 1 ? ' item' : ' items'));
+    const body = $('#cart-body');
+    const foot = $('#cart-foot');
+    if (!bagItems.length) {
+      body.innerHTML = '<p class="cart__empty">Your bag is empty. Choose a jar from the range — the prices are examples, and nothing is charged.</p>';
+      foot.hidden = true;
+      return;
+    }
+    foot.hidden = false;
+    $('#cart-done').hidden = true;
+    $('#cart-check').hidden = false;
+    body.innerHTML = bagItems.map((it, i) => `<article class="line"><img src="img/${it.id}.webp" alt=""><div><h3>${it.fr}</h3><p>${it.size} · ${money(it.price)}</p><div class="line__qty"><button type="button" data-bag="${i}" data-d="-1" aria-label="Fewer">−</button><span>${it.qty}</span><button type="button" data-bag="${i}" data-d="1" aria-label="More">+</button><button type="button" data-remove="${i}">Remove</button></div></div><b>${money(it.price * it.qty)}</b></article>`).join('');
+    $('#cart-total').textContent = money(bagItems.reduce((n, it) => n + it.price * it.qty, 0));
+    $$('[data-bag]', body).forEach(b => b.addEventListener('click', () => {
+      const it = bagItems[+b.dataset.bag];
+      it.qty = Math.min(6, Math.max(1, it.qty + (+b.dataset.d)));
+      renderBag();
+    }));
+    $$('[data-remove]', body).forEach(b => b.addEventListener('click', () => { bagItems.splice(+b.dataset.remove, 1); renderBag(); }));
+  }
+  function openCart() {
+    renderBag();
+    if (!cart.open) cart.showModal();
+    $('#cart-close').focus();
+  }
+  function closeCart() { if (cart.open) cart.close(); }
+  $('#sheet-add').addEventListener('click', () => {
+    const p = P[sheetIdx];
+    const s = sizesOf(sheetIdx)[sizeIdx];
+    const found = bagItems.find(it => it.id === p.id && it.size === s.label);
+    if (found) found.qty = Math.min(6, found.qty + qty);
+    else bagItems.push({ id: p.id, fr: p.fr, size: s.label, price: s.price, qty });
+    renderBag();
+    $('#sheet-added').hidden = false;
+    $('#sheet-add span').textContent = 'Added · ' + money(s.price * qty);
+  });
+  $('#added-bag').addEventListener('click', openCart);
+  $('#open-bag').addEventListener('click', openCart);
+  $('#cart-close').addEventListener('click', closeCart);
+  cart.addEventListener('click', e => { if (e.target === cart) closeCart(); });
+  $('#cart-check').addEventListener('click', () => { $('#cart-check').hidden = true; $('#cart-done').hidden = false; });
+
+  $$('.card__hit').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice('#product-'.length);
+    openSheet(P.findIndex(p => p.id === id));
+  }));
+  function applyFilter(group) {
+    $$('.card').forEach(card => { card.hidden = group !== 'all' && card.dataset.group !== group; });
+    const note = $('#gift-note');
+    if (note) note.hidden = true;
+    const range = $('#range');
+    if (range) range.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  $$('[data-filter]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); applyFilter(a.dataset.filter); }));
+  $$('[data-gift]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    applyFilter('all');
+    const note = $('#gift-note');
+    if (note) note.hidden = false;
+  }));
+
+  const menuBtn = $('.nav__menu'), drawer = $('#nav-drawer');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    drawer.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+  }
+  menuBtn.addEventListener('click', () => setMenu(drawer.hidden));
+  $('.nav-drawer__x').addEventListener('click', () => setMenu(false));
+  $$('#nav-drawer a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  const place = $('#place');
+  $('#open-place').addEventListener('click', () => place.showModal());
+  $('#place-close').addEventListener('click', () => place.close());
+  place.addEventListener('click', e => { if (e.target === place) place.close(); });
+
+  const hashId = (location.hash.match(/^#product-([a-z]+)/) || [])[1];
+  if (hashId) { const hi = P.findIndex(p => p.id === hashId); if (hi >= 0) openSheet(hi); }
 
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
@@ -255,9 +396,18 @@
   addEventListener('resize', () => { buildRing(); onScroll(); });
   onScroll();
 
-  /* ---------- demo-only actions ---------- */
-  const toast = $('.toast'); let tt2;
-  const say = (m) => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt2); tt2 = setTimeout(() => toast.classList.remove('on'), 2600); };
-  $$('[data-demo]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); say('Concept demo — this is a fictional shop.'); }));
-  $('.letters__form').addEventListener('submit', e => { e.preventDefault(); say('Concept demo — nothing was sent.'); });
+  $('.letters__form').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('#em');
+    const note = $('#letters-note');
+    if (!/^\S+@\S+\.\S+$/.test(input.value.trim())) {
+      input.setAttribute('aria-invalid', 'true');
+      note.textContent = 'Add an email address. Nothing is sent from this concept either way.';
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    e.target.hidden = true;
+    note.textContent = 'Noted for this concept. Nothing was emailed, and there is no list.';
+  });
 })();

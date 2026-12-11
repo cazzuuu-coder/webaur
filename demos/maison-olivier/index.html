@@ -28,8 +28,20 @@
     <span class="brand__name">Maison Olivier</span>
     <span class="brand__sub">Grasse · Provence</span>
   </a>
-  <div class="nav__r"><a href="#letters">Journal</a><button class="bag" type="button" data-demo>Bag <span>(0)</span></button></div>
+  <div class="nav__r">
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-drawer">Menu</button>
+    <a href="#letters">Journal</a>
+    <button class="bag" type="button" id="open-bag" aria-haspopup="dialog" aria-controls="cart">Bag <span class="bag__n">0</span></button>
+  </div>
 </header>
+<nav class="nav-drawer" id="nav-drawer" hidden>
+  <button class="nav-drawer__x" type="button">Close</button>
+  <a href="#range">Shop</a>
+  <a href="#story">Our story</a>
+  <a href="#atelier">Atelier</a>
+  <a href="#visit">Visit</a>
+  <a href="#letters">Journal</a>
+</nav>
 
 <main id="main">
 <!-- ============ HERO / PRODUCT WHEEL ============ -->
@@ -109,11 +121,10 @@
     <p class="eyebrow reveal">The Range</p>
     <h2 class="h2 reveal">Six things we make,<br><em>and make well.</em></h2>
     <p class="range__note reveal">All prices shown are examples for this concept.</p>
+    <p class="gift-note" id="gift-note" hidden>A gift box is three small jars, packed at the atelier. The example price starts at €42. Choose any three below — nothing is charged.</p>
   </header>
   <ul class="cards"></ul>
 </section>
-
-<section class="details" id="details" aria-label="Product details"></section>
 
 <!-- ============ ATELIER ============ -->
 <section class="atelier" id="atelier">
@@ -151,7 +162,7 @@
       <div><dt>Address</dt><dd>Rue des Oliviers (example address)<br>06130 Grasse, France</dd></div>
       <div><dt>Hours</dt><dd>Tue – Sat · 10:00 – 19:00<br>Sun · 10:00 – 13:00 <small>(example)</small></dd></div>
     </dl>
-    <a class="btn btn--line reveal" href="#visit" data-demo><span>Get directions</span></a>
+    <button class="btn btn--line reveal" type="button" id="open-place"><span>Get directions</span></button>
   </div>
 </section>
 
@@ -164,13 +175,13 @@
     <input id="em" type="email" placeholder="Your email address" autocomplete="off">
     <button type="submit" class="btn"><span>Subscribe</span></button>
   </form>
-  <p class="letters__small reveal">Harvest dates, new pressings, and the first bottles of each season. No spam.</p>
+  <p class="letters__small reveal" id="letters-note">Harvest dates, new pressings, and the first bottles of each season. Nothing is emailed from this concept.</p>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot__cols">
-    <div><h3>Shop</h3><a href="#range">Olive oils</a><a href="#range">Preserves</a><a href="#range">Gift boxes</a></div>
+    <div><h3>Shop</h3><a href="#range" data-filter="oil">Olive oils</a><a href="#range" data-filter="preserve">Preserves</a><a href="#range" data-gift>Gift boxes</a></div>
     <div><h3>Maison</h3><a href="#story">Our story</a><a href="#atelier">The atelier</a><a href="#visit">The boutique</a></div>
     <div><h3>Contact</h3><span>Rue des Oliviers (example)</span><span>06130 Grasse, France</span><span>hello@maison-olivier.example</span></div>
     <div class="foot__note"><h3>About this site</h3><p>Maison Olivier is a fictional brand. This website is a concept demo designed by <strong>WEBAUR</strong> — products, prices, addresses and imagery are illustrative only.</p></div>
@@ -180,7 +191,68 @@
 </footer>
 
 <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
-<div class="toast" role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__stage">
+    <p class="sheet__tag" id="sheet-tag"></p>
+    <button class="sheet__nav sheet__prev" id="sheet-prev" type="button" aria-label="Previous picture">‹</button>
+    <img class="sheet__img" id="sheet-img" src="img/vierge.webp" alt="Bottle of Huile d’Olive Vierge Extra" width="218" height="900">
+    <button class="sheet__nav sheet__next" id="sheet-next" type="button" aria-label="Next picture">›</button>
+    <div class="sheet__thumbs" id="sheet-thumbs" role="tablist" aria-label="Pictures"></div>
+  </div>
+  <div class="sheet__panel">
+    <div class="sheet__bar">
+      <p class="sheet__count" id="sheet-count"></p>
+      <button class="sheet__x" type="button" id="sheet-close">Close</button>
+    </div>
+    <h2 id="sheet-title"></h2>
+    <p class="sheet__notes" id="sheet-notes"></p>
+    <p class="sheet__lead" id="sheet-lead"></p>
+    <p class="sheet__use" id="sheet-use"></p>
+    <fieldset class="sizes">
+      <legend>Size <span>example prices</span></legend>
+      <div class="sizes__row" id="sheet-sizes"></div>
+    </fieldset>
+    <div class="sheet__buy">
+      <div class="qty" role="group" aria-label="Quantity">
+        <button type="button" id="qty-minus" aria-label="Fewer">−</button>
+        <output id="qty-val">1</output>
+        <button type="button" id="qty-plus" aria-label="More">+</button>
+      </div>
+      <button class="btn sheet__add" type="button" id="sheet-add"><span>Add to bag</span></button>
+    </div>
+    <p class="sheet__added" id="sheet-added" hidden>Added. <button type="button" id="added-bag">View bag</button></p>
+    <p class="sheet__fiction">Fictional product. The bottle, the tasting notes and the prices are examples for this concept. Nothing is sold and nothing is charged.</p>
+    <div class="sheet__pager">
+      <button type="button" id="sheet-prevp">Previous</button>
+      <button type="button" id="sheet-nextp">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__bar">
+    <h2 id="cart-title">Your bag</h2>
+    <button type="button" id="cart-close">Close</button>
+  </div>
+  <div class="cart__body" id="cart-body"></div>
+  <div class="cart__foot" id="cart-foot" hidden>
+    <p class="cart__total"><span>Example total</span><b id="cart-total"></b></p>
+    <button class="btn cart__check" type="button" id="cart-check"><span>Place this example order</span></button>
+    <p class="cart__done" id="cart-done" hidden>Nothing was charged. Maison Olivier does not take orders — this bag belongs only to the concept.</p>
+  </div>
+</dialog>
+
+<dialog class="place" id="place" aria-labelledby="place-title">
+  <button class="place__x" type="button" id="place-close">Close</button>
+  <p class="eyebrow">Example visit</p>
+  <h2 id="place-title">Rue des Oliviers</h2>
+  <p>06130 Grasse, France. The street is invented. There is no map, and no door to open.</p>
+  <dl>
+    <div><dt>Hours</dt><dd>Tue – Sat, 10:00 – 19:00<br>Sun, 10:00 – 13:00 <small>(example)</small></dd></div>
+    <div><dt>Tasting</dt><dd>Bread and three oils, for as long as you like to decide.</dd></div>
+  </dl>
+</dialog>
 <script src="js/main.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e34d2642749c4351981fb41200f366be"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="../../js/demo-back.js"></script>
