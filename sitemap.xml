@@ -168,4 +168,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/maison-olivier.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/maison-olivier.html" />
   </url>
+  <url>
+    <loc>https://webaur.com/work/valo-sahko.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/valo-sahko.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/valo-sahko.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/valo-sahko.html" />
+  </url>
+  <url>
+    <loc>https://webaur.com/en/work/valo-sahko.html</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://webaur.com/work/valo-sahko.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://webaur.com/en/work/valo-sahko.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webaur.com/work/valo-sahko.html" />
+  </url>
 </urlset>

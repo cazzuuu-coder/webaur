@@ -233,4 +233,40 @@
       });
     });
   }
+
+  var blocks = document.querySelectorAll("main .section, .page-hero, .cta-band, .pkg-group, .folio-project, .terms");
+  var first = document.querySelector("main > section, main > .section");
+  blocks.forEach(function (el) {
+    if (el !== first) el.classList.add("rise-block");
+  });
+  var viewLine = false;
+  try { viewLine = window.CSS && CSS.supports("animation-timeline: view()"); } catch (err) { viewLine = false; }
+  if (!reduce && !viewLine && "IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        seen.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -4% 0px", threshold: 0.02 });
+    document.querySelectorAll(".rise-block").forEach(function (el) { seen.observe(el); });
+    var frames = document.querySelectorAll(".frame-screen img, .device-desktop .screen img");
+    var ticking = false;
+    var shiftFrames = function () {
+      ticking = false;
+      var vh = window.innerHeight || 1;
+      frames.forEach(function (img) {
+        var r = img.getBoundingClientRect();
+        if (r.bottom < -40 || r.top > vh + 40) return;
+        var y = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+        img.style.setProperty("--shift", ((0.45 - y) * 18).toFixed(2) + "%");
+      });
+    };
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(shiftFrames);
+    }, { passive: true });
+    shiftFrames();
+  }
 })();

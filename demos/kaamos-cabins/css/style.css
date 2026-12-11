@@ -386,9 +386,10 @@ body.leaving .curtain{opacity:1;pointer-events:auto}
   .is-home .top,.is-seasons .top{top:44px}
   .logo span{font-size:18px}
   .logo svg{width:34px;height:34px}
-  .hero__in{padding-bottom:48px}
+  .hero__in{padding-bottom:148px}
   .hero__row{margin-top:26px;padding-top:22px}
-  .hero__row .btn{flex:1 1 auto}
+  .hero__row .btns{flex-direction:column;width:100%}
+  .hero__row .btn{flex:1 1 auto;width:100%;justify-content:center}
   .coords{display:none}
   .ccard{grid-template-columns:1fr}
   .ccard figure{aspect-ratio:16/10}
