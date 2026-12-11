@@ -1010,3 +1010,59 @@ body{font-size:18px}
   .step3{display:grid;grid-template-columns:52px 1fr}
   .tile{border-radius:10px}
 }
+
+/* ===== Round 2 — identity ===== */
+::selection{background:var(--accent);color:var(--accent-ink)}
+.mast{padding:clamp(28px,4vw,56px) 0 0}
+.mast-title{font-size:clamp(58px,8.6vw,124px);line-height:.9;letter-spacing:-.04em;max-width:9ch;margin:0}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.72fr);gap:clamp(24px,4vw,64px);align-items:end}
+.mast-aside .lead{margin:0 0 22px;max-width:34rem}
+.mast-signal{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:clamp(28px,4vw,44px) 0 0;background:var(--accent);color:var(--accent-ink)}
+.mast-signal li{padding:18px 18px 16px}
+.mast-signal li+li{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--accent-ink) 18%, transparent)}
+.mast-signal strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1}
+.mast-signal span{display:block;margin-top:4px;font-size:14px;font-weight:500}
+.stage{list-style:none;display:grid;grid-template-columns:.78fr .94fr .94fr 1.08fr 1.24fr;gap:12px;align-items:end;margin:clamp(28px,4vw,48px) 0 0;padding:0 max(16px,var(--pad))}
+.stage-link{display:block;color:inherit;text-decoration:none}
+.frame{display:block;background:#12130f;border:1px solid #2a2b26;overflow:hidden;transition:border-color .3s var(--ease), transform .45s var(--ease)}
+.stage-link:hover .frame,.stage-link:focus-visible .frame{border-color:var(--accent);transform:translateY(-4px)}
+.frame-bar{display:flex;gap:6px;padding:8px 10px}
+.frame-bar i{width:7px;height:7px;border-radius:50%;background:#3a3c38;display:block}
+.frame-bar i:first-child{background:#c8f542}
+.frame-screen{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a0b09}
+.frame-screen img{position:absolute;inset:0;width:100%;height:148%;object-fit:cover;object-position:top center;transition:transform 1.15s var(--ease)}
+.stage-link:hover .frame-screen img,.stage-link:focus-visible .frame-screen img{transform:translateY(-22%)}
+.stage-meta{display:flex;flex-direction:column;gap:2px;padding:10px 2px 0}
+.stage-meta b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.stage-meta span{color:var(--muted);font-size:14px}
+.mast .tiles-cap{padding:14px max(16px,var(--pad)) 0}
+.work-hero .display{font-size:clamp(48px,6.4vw,92px);max-width:14ch}
+.work-hero .pkg-index{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.work-hero .pkg-index-item .screen{position:relative;overflow:hidden}
+.work-hero .pkg-index-item .screen img{position:absolute;inset:0;width:100%;height:140%;object-fit:cover;object-position:top center;transition:transform 1s var(--ease)}
+.work-hero .pkg-index-item:hover .screen img,.work-hero .pkg-index-item:focus-visible .screen img{transform:translateY(-16%)}
+.price-grid4 .price-card .price{font-size:clamp(44px,4vw,64px)}
+.cta-about a.btn-accent{color:var(--accent-ink);text-decoration:none}
+.price-card.featured{box-shadow:inset 0 3px 0 var(--accent)}
+.pkg-mini.is-featured{box-shadow:inset 0 3px 0 var(--accent)}
+@keyframes rise{from{transform:translateY(12px)}to{transform:none}}
+.mast-title{animation:rise .85s var(--ease) both}
+.stage-item{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+@media (max-width:1099px){
+  .stage{grid-template-columns:1fr 1fr;align-items:stretch}
+  .stage-item:last-child{grid-column:1 / -1}
+}
+@media (max-width:767px){
+  .mast-grid,.mast-signal,.work-hero .pkg-index{grid-template-columns:1fr}
+  .mast-title{font-size:clamp(46px,13vw,64px);max-width:none}
+  .mast-signal li+li{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent-ink) 18%, transparent)}
+  .stage{grid-template-columns:1fr;padding-inline:max(16px,var(--pad))}
+  .stage-item:last-child{grid-column:auto}
+  .frame-screen img{height:100%}
+  .stage-link:hover .frame{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .mast-title,.stage-item{animation:none}
+  .frame-screen img,.work-hero .pkg-index-item .screen img,.frame{transition:none}
+  .stage-link:hover .frame-screen img,.stage-link:focus-visible .frame-screen img,.work-hero .pkg-index-item:hover .screen img{transform:none}
+}
