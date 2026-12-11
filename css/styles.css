@@ -935,3 +935,78 @@ body{font-size:18px}
   .cmp-group th{position:static!important;box-shadow:none!important}
 }
 .cmp-wrap{position:relative}
+
+/* ===== Studio quality pass ===== */
+:root{--muted:#C4BFB2}
+.wm-a::after{background:var(--accent);height:2px}
+.eyebrow::before{background:var(--accent);opacity:1}
+.display em,.section-title em{font-style:italic;font-weight:400}
+.nav-links a{letter-spacing:-.01em}
+.site-header.is-scrolled{box-shadow:0 1px 0 var(--line)}
+
+.text-link{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;font-weight:600;font-size:16px;color:var(--ink);text-underline-offset:6px}
+.text-link:hover{color:var(--accent)}
+
+.hero2{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,64px)}
+.hero2-kicker{letter-spacing:.01em}
+.hero2-title{font-size:clamp(44px,5.4vw,76px);max-width:16ch;letter-spacing:-.03em}
+.hero2-lead{font-size:19px;max-width:38rem;color:var(--muted)}
+.hero2-facts{border:0;max-width:none;gap:0}
+.hero2-facts li{border:0;border-left:1px solid var(--line-strong);padding:4px 22px}
+.hero2-facts li:first-child{border-left:0;padding-left:0}
+.hero2-facts strong{font-variant-numeric:tabular-nums}
+.hero2-btns{align-items:center}
+.hero2-note{font-size:15px}
+.tile{border-radius:12px;background:#12130F}
+.tile-txt{padding:14px 16px 16px}
+.tile-txt strong{font-size:15.5px;letter-spacing:-.01em}
+.tiles-cap{max-width:36rem}
+
+.terms{background:var(--paper);color:var(--paper-ink)}
+.terms .section-title{margin-bottom:12px}
+.terms-lead{color:var(--paper-muted);max-width:40rem;margin-bottom:36px;font-size:18px}
+.term-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+.term{border-top:1px solid var(--paper-line);padding-top:18px}
+.term-num{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-muted);margin-bottom:8px}
+.term h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,32px);letter-spacing:-.02em;line-height:1.12;margin-bottom:8px}
+.term p{color:var(--paper-muted);font-size:17px;max-width:38rem}
+.home-faq .section-title{margin-bottom:8px}
+.home-faq .faq{margin-top:8px}
+.faq summary{font-size:18px}
+.faq summary::-webkit-details-marker{color:var(--accent)}
+.steps3{grid-template-columns:repeat(4,minmax(0,1fr))}
+.step3 h3{font-size:clamp(22px,2vw,28px)}
+.cta-person{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cta-band .display{max-width:18ch}
+.price-pay{margin:28px 0 0;padding:18px 20px;border:1px solid var(--line);background:var(--bg-2);font-size:17px;max-width:52rem}
+.price-pay strong{font-weight:600}
+.about-who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:8px}
+.about-who .display{margin:0}
+.contact-person{font-family:var(--display);font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+@media (min-width:1024px){.service-row > div:nth-child(2){grid-column:2 / -1}}
+.folio-valo{background:#F3EFE6;color:#14120E}
+.folio-valo .muted,.folio-valo .kicker,.folio-valo .folio-intro,.folio-valo .badge,.folio-valo .folio-meta ul{color:#5E584E}
+.folio-valo .badge{border-color:#D5CDBD}
+.folio-valo .badge-business{border-color:#14120E;color:#14120E}
+.folio-valo .folio-meta{border-color:#D5CDBD}
+.folio-valo .folio-meta li::before{background:#E6B400}
+.folio-valo .btn-ink{background:#14120E;color:#F3EFE6}
+.folio-valo .btn-ghost{border-color:#14120E;color:#14120E}
+#valo-title{scroll-margin-top:calc(var(--nav-h) + 20px)}
+
+@media (max-width:1099px){
+  .steps3{grid-template-columns:1fr 1fr}
+  .term-grid{gap:24px 32px}
+}
+@media (max-width:767px){
+  .hero2-title{max-width:none}
+  .hero2-facts{display:grid}
+  .hero2-facts li{border-left:0;border-top:1px solid var(--line-strong);padding:14px 0;display:block}
+  .hero2-facts li:first-child{border-top:0}
+  .hero2-facts strong{margin-bottom:2px}
+  .hero2-btns{align-items:stretch}
+  .text-link{justify-content:center}
+  .steps3,.term-grid,.about-who{grid-template-columns:1fr}
+  .step3{display:grid;grid-template-columns:52px 1fr}
+  .tile{border-radius:10px}
+}

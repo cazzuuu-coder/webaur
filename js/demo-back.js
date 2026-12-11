@@ -10,7 +10,8 @@
     "detailing": "alto-title",
     "maison-cafe": "maison-title",
     "kaamos-cabins": "kaamos-title",
-    "maison-olivier": "olivier-title"
+    "maison-olivier": "olivier-title",
+    "valo-sahko": "valo-title"
   };
 
   function primary(tag) {
